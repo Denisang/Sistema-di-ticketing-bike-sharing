@@ -1,0 +1,540 @@
+{
+	"info": {
+		"_postman_id": "bike-sharing-ticketing-system",
+		"name": "Bike Sharing Ticketing System",
+		"description": "Collection completa per testare il sistema di ticketing bike sharing di Repetita Juvant",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Setup - Visualizza Dati Iniziali",
+			"item": [
+				{
+					"name": "GET Tutte le Stazioni",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/stations",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "stations"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET Tutte le Bici",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/bikes",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "bikes"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET Tutti i Tecnici",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/technicians",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "technicians"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. Gestione Ticket - Creazione Segnalazioni",
+			"item": [
+				{
+					"name": "POST Crea Ticket - Freni Usurati (Priorità Alta)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bikeId\": 1,\n  \"issueType\": \"BRAKES_WORN\",\n  \"description\": \"I freni anteriori sono completamente usurati e non frenano correttamente. Pericoloso per la sicurezza.\",\n  \"reportedBy\": \"Marco Pellegrini\",\n  \"priority\": 3\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tickets",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Crea Ticket - Gomme Sgonfie",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bikeId\": 5,\n  \"issueType\": \"FLAT_TIRE\",\n  \"description\": \"Pneumatico posteriore completamente sgonfio, probabilmente foratura.\",\n  \"reportedBy\": \"Laura Bianchi\",\n  \"priority\": 2\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tickets",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Crea Ticket - Luci Non Funzionanti",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bikeId\": 12,\n  \"issueType\": \"LIGHTS_NOT_WORKING\",\n  \"description\": \"Le luci anteriori e posteriori non si accendono.\",\n  \"reportedBy\": \"Giovanni Verdi\",\n  \"priority\": 2\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tickets",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Crea Ticket - Problema Catena",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bikeId\": 20,\n  \"issueType\": \"CHAIN_PROBLEM\",\n  \"description\": \"La catena salta continuamente, impossibile pedalare correttamente.\",\n  \"reportedBy\": \"Stefania Russo\",\n  \"priority\": 2\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tickets",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "POST Crea Multipli Ticket per Test Assegnazione",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bikeId\": 25,\n  \"issueType\": \"SEAT_DAMAGED\",\n  \"description\": \"Sella rotta\",\n  \"reportedBy\": \"Test User\",\n  \"priority\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tickets",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3. Visualizzazione Ticket",
+			"item": [
+				{
+					"name": "GET Tutti i Ticket",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/tickets",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET Ticket per ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET Ticket Aperti",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/status/OPEN",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets", "status", "OPEN"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET Ticket Aperti Ordinati per Priorità",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/open-priority",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets", "open-priority"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "4. Assegnazione Automatica Tecnici",
+			"item": [
+				{
+					"name": "POST Assegna Ticket ai Tecnici (Ottimizzato)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/assign-technicians",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets", "assign-technicians"]
+						},
+						"description": "Assegna automaticamente i ticket aperti ai tecnici disponibili. Il sistema ottimizza l'assegnazione utilizzando il minimo numero di tecnici necessario, rispettando il limite di 8 interventi per tecnico."
+					},
+					"response": []
+				},
+				{
+					"name": "GET Ticket Assegnati",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/status/ASSIGNED",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets", "status", "ASSIGNED"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "5. Aggiornamento Stato da Tecnici",
+			"item": [
+				{
+					"name": "PUT Inizia Lavorazione (ASSIGNED -> IN_PROGRESS)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"IN_PROGRESS\",\n  \"technicianNotes\": \"Iniziata riparazione freni. Ordinato kit freni nuovi.\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/1/status",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets", "1", "status"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT Completa Riparazione (IN_PROGRESS -> COMPLETED)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"COMPLETED\",\n  \"technicianNotes\": \"Sostituiti dischi e pastiglie freni anteriori. Testata funzionalità. Bici operativa.\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/1/status",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets", "1", "status"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT Completa Altra Riparazione",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"COMPLETED\",\n  \"technicianNotes\": \"Riparata foratura pneumatico posteriore. Sostituita camera d'aria.\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/2/status",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets", "2", "status"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PUT Annulla Ticket",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"CANCELLED\",\n  \"technicianNotes\": \"Problema non riproducibile. Bici funzionante.\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/5/status",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets", "5", "status"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "6. Statistiche Mensili",
+			"item": [
+				{
+					"name": "GET Statistiche Mese Corrente",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/statistics/2026/3",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets", "statistics", "2026", "3"]
+						},
+						"description": "Ottieni le statistiche complete per il mese corrente (Marzo 2026):\n- Numero totale ticket\n- Ticket per stato\n- Ticket per tipo di problema\n- Ticket per tecnico\n- Tempo medio di risoluzione\n- Bici in manutenzione\n- Problema più comune\n- Tecnico più attivo"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "7. Gestione Bici",
+			"item": [
+				{
+					"name": "GET Bici Disponibili",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/bikes/available",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "bikes", "available"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET Bici in Manutenzione",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/bikes/in-maintenance",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "bikes", "in-maintenance"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET Bici per Codice",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/bikes/code/BIKE001",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "bikes", "code", "BIKE001"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "8. Test Completo Workflow",
+			"item": [
+				{
+					"name": "1. Crea 10 Ticket per Test Massivo",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bikeId\": 30,\n  \"issueType\": \"BRAKES_WORN\",\n  \"description\": \"Test ticket 1\",\n  \"reportedBy\": \"Test System\",\n  \"priority\": 2\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/tickets",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets"]
+						},
+						"description": "Esegui questa richiesta più volte cambiando bikeId (31, 32, 33...) per creare multipli ticket"
+					},
+					"response": []
+				},
+				{
+					"name": "2. Visualizza Ticket Aperti per Priorità",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/open-priority",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets", "open-priority"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "3. Assegna Tutti i Ticket",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/assign-technicians",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets", "assign-technicians"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "4. Visualizza Distribuzione Assegnazioni",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/tickets/status/ASSIGNED",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "tickets", "status", "ASSIGNED"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080/api",
+			"type": "string"
+		}
+	]
+}
