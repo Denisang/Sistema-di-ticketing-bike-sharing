@@ -398,3 +398,34 @@ Per domande o problemi:
 1. Verifica i log dell'applicazione
 2. Controlla H2 console per lo stato del database
 3. Usa Postman per testare singoli endpoint
+
+
+## 🇬🇧 English Version
+
+### Bike Sharing Ticketing System
+
+A ticketing and maintenance management system for a municipal bike-sharing service with 100 bikes, 10 stations, and 5 technicians.
+
+### 📋 Main Features
+
+- **Issue Reporting**: Collect user reports (worn brakes, flat tires, broken lights)
+- **Optimized Automatic Assignment**: Assign tickets to technicians minimizing workforce usage
+- **Daily Limit**: Max 8 interventions per technician per day
+- **Status Updates**: Technicians can update repair status
+- **Monthly Statistics**: Detailed reports with metrics and analysis
+- **Full Management**: Bikes, stations, and technicians
+
+### 🛠️ Technologies Used
+
+- Java 17
+- Spring Boot 3.2.0
+- Spring Data JPA
+- H2 Database (in-memory)
+- Lombok
+- Maven
+
+### 🚀 How to Run
+
+```bash
+mvn clean install
+mvn spring-boot:run
